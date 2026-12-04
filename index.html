@@ -68,6 +68,18 @@
       <p class="fine">A recent X livestream from Nov 15, 2026 is <a href="https://x.com/i/broadcasts/2MErEWqKZZRJXK">still up as a broadcast</a>. Individual broadcast links expire; his channel pages and PRISM are the lasting doors.</p>
     </section>
 
+    <section class="block" id="osrs-stats">
+      <p class="kicker">Ironman · Hiscores</p>
+      <h2>OSRS Stats</h2>
+      <p>Current skill levels for Stew’s Ironman, pulled from the official Old School RuneScape hiscores. Hunter is the main progress tracker on <em>Delusional OSRS Maxing</em> — antelope hunting for antler bolts.</p>
+      <div id="osrs-stats-root">
+        <p class="fine">Loading hiscores…</p>
+        <noscript>
+          <p class="fine">JavaScript is needed to show the skill grid. You can still open the <a href="https://secure.runescape.com/m=hiscore_oldschool_ironman/hiscorepersonal?user1=StrawHatStew">official Ironman hiscores for StrawHatStew</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
     <section class="block" id="projects">
       <p class="kicker">On the chain, in the community</p>
       <h2>Projects</h2>
@@ -105,5 +117,130 @@
     <p>Stew · StrawHatStew.com</p>
     <p class="fine">A first-version personal hub. Avatar and banner from his official X profile.</p>
   </footer>
+  <script>
+    (function () {
+      var root = document.getElementById("osrs-stats-root");
+      if (!root) return;
+      var HISCORES = "https://secure.runescape.com/m=hiscore_oldschool_ironman/hiscorepersonal?user1=StrawHatStew";
+
+      function xpForLevel(level) {
+        if (level <= 1) return 0;
+        var points = 0;
+        for (var lvl = 1; lvl < level; lvl++) {
+          points += Math.floor(lvl + 300 * Math.pow(2, lvl / 7));
+        }
+        return Math.floor(points / 4);
+      }
+
+      function fmt(n) {
+        return Number(n).toLocaleString("en-US");
+      }
+
+      function escapeText(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatUpdated(iso) {
+        var date = new Date(iso);
+        if (isNaN(date.getTime())) return "";
+        return "Last updated " + new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Chicago",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+          timeZoneName: "short"
+        }).format(date);
+      }
+
+      function fallback(message) {
+        root.innerHTML = '<p class="fine">' + message + ' See the official <a href="' + HISCORES + '">Ironman hiscores for StrawHatStew</a>.</p>';
+      }
+
+      function render(data) {
+        var skills = data && data.skills ? data.skills : [];
+        var total = data && data.total ? data.total : {};
+        var hunter = skills.filter(function (skill) { return skill.name === "Hunter"; })[0];
+        if (!hunter || !total.level) {
+          fallback("Hiscores data looks incomplete.");
+          return;
+        }
+
+        var nextLevel = Math.min(hunter.level + 1, 99);
+        var startXp = xpForLevel(hunter.level);
+        var nextXp = xpForLevel(nextLevel);
+        var xp99 = xpForLevel(99);
+        var toNext = Math.max(0, nextXp - hunter.xp);
+        var to99 = Math.max(0, xp99 - hunter.xp);
+        var span = Math.max(1, nextXp - startXp);
+        var pct = hunter.level >= 99 ? 100 : Math.min(100, Math.max(0, ((hunter.xp - startXp) / span) * 100));
+        var hunterRank = hunter.rank > 0 ? " · Ironman rank " + fmt(hunter.rank) : "";
+        var totalRank = total.rank > 0 ? "Ironman rank " + fmt(total.rank) : "";
+        var totalXp = total.xp ? fmt(total.xp) + " XP" : "";
+        var totalMeta = [totalRank, totalXp].filter(Boolean).join(" · ");
+
+        var hunterProgress;
+        if (hunter.level >= 99) {
+          hunterProgress = '<p class="osrs-meta">Maxed at 99</p>';
+        } else {
+          hunterProgress =
+            '<p class="osrs-meta">Progress to ' + nextLevel + " · " + fmt(toNext) + " XP to go</p>" +
+            '<div class="osrs-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-label="Progress to Hunter ' + nextLevel + '">' +
+              '<span style="width:' + pct.toFixed(1) + '%"></span>' +
+            "</div>" +
+            '<p class="osrs-meta">' + fmt(to99) + " XP to 99</p>";
+        }
+
+        var skillItems = skills.map(function (skill) {
+          var classes = "osrs-skill";
+          if (skill.name === "Hunter") classes += " is-hunter";
+          if (skill.level >= 99) classes += " is-maxed";
+          var title = skill.name + " " + skill.level;
+          if (skill.rank > 0) title += " · rank " + fmt(skill.rank);
+          title += " · " + fmt(skill.xp) + " XP";
+          return '<li class="' + classes + '" title="' + escapeText(title) + '">' +
+            '<span class="osrs-skill-name">' + escapeText(skill.name) + "</span>" +
+            '<span class="osrs-skill-level">' + escapeText(skill.level) + "</span></li>";
+        }).join("");
+
+        var updated = formatUpdated(data.fetchedAt);
+        var updatedLine = updated ? escapeText(updated) + " · " : "";
+
+        root.innerHTML =
+          '<div class="osrs-overview">' +
+            '<div class="osrs-total">' +
+              '<p class="osrs-total-label">Total level</p>' +
+              '<p class="osrs-total-level">' + fmt(total.level) + "</p>" +
+              (totalMeta ? '<p class="osrs-meta">' + totalMeta + "</p>" : "") +
+            "</div>" +
+            '<div class="osrs-hunter">' +
+              '<p class="osrs-hunter-label">Hunter · stream tracker</p>' +
+              '<p class="osrs-hunter-level">' + hunter.level + "</p>" +
+              '<p class="osrs-meta">' + fmt(hunter.xp) + " XP" + hunterRank + "</p>" +
+              hunterProgress +
+            "</div>" +
+          "</div>" +
+          '<h3 class="osrs-grid-heading">All skills</h3>' +
+          '<ul class="osrs-skill-grid">' + skillItems + "</ul>" +
+          '<p class="fine osrs-updated">' + updatedLine + '<a href="' + HISCORES + '">Official Ironman hiscores</a></p>';
+      }
+
+      fetch("data/osrs-stats.json", { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("bad status");
+          return res.json();
+        })
+        .then(render)
+        .catch(function () {
+          fallback("Stats could not be loaded right now.");
+        });
+    })();
+  </script>
 </body>
 </html>
