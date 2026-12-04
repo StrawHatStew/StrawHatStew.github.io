@@ -242,3 +242,105 @@ footer p { margin: 0.2rem 0; }
   .banner-wrap { padding-top: 0; padding-bottom: 2.6rem; }
   .hero-card { margin-top: -1.6rem; }
 }
+
+.osrs-overview {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 1.35rem;
+  max-width: none;
+}
+.osrs-total,
+.osrs-hunter {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.15rem 1.2rem 1.2rem;
+}
+.osrs-hunter { border-top: 3px solid var(--straw-deep); }
+.osrs-total-label,
+.osrs-hunter-label {
+  margin: 0 0 0.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--straw);
+  font-weight: 600;
+}
+.osrs-total-level,
+.osrs-hunter-level {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 0.25rem 0 0.55rem;
+  color: var(--cream);
+}
+.osrs-total-level { font-size: clamp(2.8rem, 8vw, 4rem); }
+.osrs-hunter-level { font-size: clamp(2.4rem, 6vw, 3.4rem); }
+.osrs-meta {
+  margin: 0.15rem 0;
+  color: var(--cream-dim);
+  font-size: 0.92rem;
+  max-width: none;
+}
+.osrs-progress {
+  height: 0.5rem;
+  background: rgba(243, 235, 218, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.55rem 0 0.45rem;
+}
+.osrs-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--straw);
+  border-radius: 999px;
+}
+.osrs-grid-heading {
+  margin: 1.5rem 0 0.7rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+.osrs-skill-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+.osrs-skill {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+.osrs-skill.is-hunter {
+  border-color: rgba(201, 164, 90, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 90, 0.2);
+}
+.osrs-skill.is-maxed .osrs-skill-level { color: var(--straw); }
+.osrs-skill-name {
+  font-size: 0.82rem;
+  color: var(--cream-dim);
+  font-weight: 500;
+}
+.osrs-skill-level {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--cream);
+}
+.osrs-updated { margin-top: 1.1rem; }
+
+@media (min-width: 520px) {
+  .osrs-skill-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 720px) {
+  .osrs-overview { grid-template-columns: minmax(11rem, 0.72fr) 1.28fr; }
+  .osrs-skill-grid { grid-template-columns: repeat(4, 1fr); }
+}
