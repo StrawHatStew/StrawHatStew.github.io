@@ -1,7 +1,7 @@
 {
   "name": "StrawHatStew",
   "mode": "ironman",
-  "fetchedAt": "2026-12-04T15:44:19Z",
+  "fetchedAt": "2026-12-04T15:48:49Z",
   "total": {
     "level": 1600,
     "xp": 46920053,
@@ -30,7 +30,7 @@
       "name": "Hitpoints",
       "level": 77,
       "xp": 1519742,
-      "rank": 267096
+      "rank": 267099
     },
     {
       "name": "Ranged",
@@ -54,7 +54,7 @@
       "name": "Cooking",
       "level": 66,
       "xp": 528708,
-      "rank": 335116
+      "rank": 335118
     },
     {
       "name": "Woodcutting",
@@ -120,7 +120,7 @@
       "name": "Slayer",
       "level": 72,
       "xp": 932928,
-      "rank": 197722
+      "rank": 197723
     },
     {
       "name": "Farming",
