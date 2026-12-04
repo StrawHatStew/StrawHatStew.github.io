@@ -1,0 +1,92 @@
+name: Update OSRS stats
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Fetch Ironman hiscores
+        run: |
+          python3 <<'PY'
+          import json, os, sys, urllib.request
+          from datetime import datetime, timezone
+
+          URL = "https://secure.runescape.com/m=hiscore_oldschool_ironman/index_lite.json?player=StrawHatStew"
+          OUT = "data/osrs-stats.json"
+
+          try:
+              with urllib.request.urlopen(URL, timeout=30) as response:
+                  raw = json.load(response)
+          except Exception as exc:
+              print(f"Failed to fetch hiscores: {exc}", file=sys.stderr)
+              sys.exit(1)
+
+          skills_raw = raw.get("skills") or []
+          overall = next((s for s in skills_raw if s.get("name") == "Overall"), None)
+          if not overall:
+              print("Unexpected hiscores payload: missing Overall", file=sys.stderr)
+              sys.exit(1)
+
+          skills = [
+              {
+                  "name": skill["name"],
+                  "level": skill["level"],
+                  "xp": skill["xp"],
+                  "rank": skill["rank"],
+              }
+              for skill in skills_raw
+              if skill.get("name") and skill["name"] != "Overall"
+          ]
+          if not skills:
+              print("Unexpected hiscores payload: no skills", file=sys.stderr)
+              sys.exit(1)
+
+          data = {
+              "name": raw.get("name", "StrawHatStew"),
+              "mode": "ironman",
+              "fetchedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "total": {
+                  "level": overall["level"],
+                  "xp": overall["xp"],
+                  "rank": overall["rank"],
+              },
+              "skills": skills,
+          }
+
+          os.makedirs("data", exist_ok=True)
+          if os.path.exists(OUT):
+              with open(OUT, encoding="utf-8") as handle:
+                  previous = json.load(handle)
+              previous_cmp = {key: value for key, value in previous.items() if key != "fetchedAt"}
+              new_cmp = {key: value for key, value in data.items() if key != "fetchedAt"}
+              if previous_cmp == new_cmp:
+                  print("OSRS stats unchanged; leaving existing snapshot")
+                  sys.exit(0)
+
+          with open(OUT, "w", encoding="utf-8") as handle:
+              json.dump(data, handle, indent=2)
+              handle.write("\n")
+          print(f"Wrote {OUT}")
+          PY
+
+      - name: Commit and push if stats changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/osrs-stats.json
+          if git diff --cached --quiet; then
+            echo "No hiscores change to commit"
+          else
+            git commit -m "Update OSRS Ironman hiscores snapshot"
+            git push
+          fi
