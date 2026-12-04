@@ -16,6 +16,21 @@
   --display: "Fraunces", "Times New Roman", serif;
 }
 
+
+@font-face {
+  font-family: "RuneScape";
+  font-style: normal;
+  font-weight: 400;
+  src: url("fonts/RuneScape.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "RuneScape";
+  font-style: normal;
+  font-weight: 700;
+  src: url("fonts/RuneScape-Bold.woff2") format("woff2");
+  font-display: swap;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
@@ -154,6 +169,7 @@ h3 { font-size: 1.25rem; margin: 0 0 0.4rem; color: var(--cream); }
   padding: 2.75rem 0 0.5rem;
   border-top: 1px solid var(--line);
   margin-top: 2.4rem;
+  scroll-margin-top: 4.75rem;
 }
 .kicker {
   margin: 0 0 0.45rem;
@@ -243,104 +259,245 @@ footer p { margin: 0.2rem 0; }
   .hero-card { margin-top: -1.6rem; }
 }
 
-.osrs-overview {
-  display: grid;
-  gap: 1rem;
-  margin: 1.25rem 0 1.35rem;
-  max-width: none;
+
+/* In-game Skills tab recreation */
+.osrs-frame-wrap {
+  width: min(100%, 408px);
+  max-width: 408px;
+  container-type: inline-size;
+  margin: 1.25rem 0 0.85rem;
+  position: relative;
 }
-.osrs-total,
-.osrs-hunter {
-  background: var(--ink-2);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 1.15rem 1.2rem 1.2rem;
+
+.osrs-frame {
+  --osrs-yellow: #ffff00;
+  --osrs-bevel-light: #77705f;
+  --osrs-bevel-mid: #726451;
+  --osrs-bevel-dark: #2e2b23;
+  --osrs-gutter: #2e2b23;
+  --osrs-frame: #4f4836;
+  --osrs-font: "RuneScape", Tahoma, sans-serif;
+  background: var(--osrs-gutter);
+  border: 1px solid #000;
+  padding: 4.6cqw 5.7cqw 4.2cqw;
+  box-shadow:
+    inset 1px 1px 0 #9a917c,
+    inset -1px -1px 0 #1c1810,
+    inset 2px 2px 0 #77705f,
+    inset -2px -2px 0 #312a1b,
+    inset 3px 3px 0 #5c5340,
+    inset -3px -3px 0 #3a3226,
+    inset 4px 4px 0 #4f4836,
+    inset -4px -4px 0 #3e3529,
+    inset 7px 7px 0 var(--osrs-gutter),
+    inset -7px -7px 0 var(--osrs-gutter);
 }
-.osrs-hunter { border-top: 3px solid var(--straw-deep); }
-.osrs-total-label,
-.osrs-hunter-label {
-  margin: 0 0 0.2rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  color: var(--straw);
-  font-weight: 600;
-}
-.osrs-total-level,
-.osrs-hunter-level {
-  font-family: var(--display);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  margin: 0.25rem 0 0.55rem;
-  color: var(--cream);
-}
-.osrs-total-level { font-size: clamp(2.8rem, 8vw, 4rem); }
-.osrs-hunter-level { font-size: clamp(2.4rem, 6vw, 3.4rem); }
-.osrs-meta {
-  margin: 0.15rem 0;
-  color: var(--cream-dim);
-  font-size: 0.92rem;
-  max-width: none;
-}
-.osrs-progress {
-  height: 0.5rem;
-  background: rgba(243, 235, 218, 0.08);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  overflow: hidden;
-  margin: 0.55rem 0 0.45rem;
-}
-.osrs-progress > span {
-  display: block;
-  height: 100%;
-  background: var(--straw);
-  border-radius: 999px;
-}
-.osrs-grid-heading {
-  margin: 1.5rem 0 0.7rem;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
-}
-.osrs-skill-grid {
+
+.osrs-skills {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 4.4cqw;
+  row-gap: 1cqw;
 }
+
 .osrs-skill {
-  background: var(--ink-2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.55rem 0.7rem;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  height: 13.73cqw;
+  margin: 0;
+  padding: 0.7cqw 0.7cqw 0.55cqw 0.9cqw;
+  overflow: hidden;
+  border: 0;
+  cursor: pointer;
+  color: var(--osrs-yellow);
+  font-family: var(--osrs-font);
+  font-weight: 700;
+  font-size: 6.6cqw;
+  line-height: 1;
+  text-align: left;
+  text-shadow: 0.5cqw 0.5cqw 0 #000;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  font-smooth: never;
+  image-rendering: pixelated;
+  background-color: #4d4d49;
+  background-image: url("osrs-stone.png");
+  background-size: 15.7cqw 15.7cqw;
+  background-repeat: repeat;
+  min-width: 0;
+  box-shadow:
+    inset 0.5cqw 0.5cqw 0 var(--osrs-bevel-mid),
+    inset -0.5cqw -0.5cqw 0 #1f1b14,
+    inset 1cqw 1cqw 0 #8a7a62,
+    inset -1cqw -1cqw 0 #3e3529;
+}
+
+.osrs-skill:focus-visible {
+  outline: 2px solid var(--osrs-yellow);
+  outline-offset: 1px;
+}
+
+.osrs-skill.is-hunter {
+  box-shadow:
+    inset 0.55cqw 0.55cqw 0 #e4c56a,
+    inset -0.55cqw -0.55cqw 0 #6a5418,
+    inset 1.1cqw 1.1cqw 0 #c9a45a,
+    inset -1.1cqw -1.1cqw 0 #8a6f2e,
+    0 0 0 0.45cqw rgba(201, 164, 90, 0.45);
+}
+
+.osrs-skill-icon {
+  width: 11cqw;
+  height: auto;
+  max-height: 11.8cqw;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  flex: 0 0 11cqw;
+  align-self: center;
+  pointer-events: none;
+}
+
+.osrs-skill-levels {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.osrs-lv-top,
+.osrs-lv-bot {
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.osrs-lv-top {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: start;
+}
+
+.osrs-lv-bot {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  align-self: end;
+}
+
+.osrs-slash {
+  position: absolute;
+  left: 48%;
+  top: 10%;
+  width: max(2px, 0.7cqw);
+  height: 84%;
+  background: #000;
+  transform: translateX(-50%) rotate(-38deg);
+  transform-origin: center center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.osrs-total {
+  margin: 1.4cqw 0 0;
+  background: #000;
+  color: var(--osrs-yellow);
+  font-family: var(--osrs-font);
+  font-weight: 700;
+  font-size: 7.85cqw;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0.5cqw 0.5cqw 0 #000;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  padding: 1.4cqw 1cqw 1.6cqw;
+  box-shadow:
+    inset 0.55cqw 0.55cqw 0 var(--osrs-bevel-mid),
+    inset -0.55cqw -0.55cqw 0 #1f1b14,
+    inset 1.1cqw 1.1cqw 0 #8a7a62,
+    inset -1.1cqw -1.1cqw 0 #3e3529;
+}
+
+.osrs-total-label { color: var(--osrs-yellow); }
+.osrs-total-value { color: var(--osrs-yellow); }
+
+.osrs-hunter-bar {
+  width: min(100%, 408px);
+  margin: 0.7rem 0 0;
+  font-family: "RuneScape", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffff00;
+  text-shadow: 1px 1px 0 #000;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+.osrs-hunter-bar-label {
+  margin: 0 0 0.35rem;
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 0.45rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
-.osrs-skill.is-hunter {
-  border-color: rgba(201, 164, 90, 0.65);
-  box-shadow: inset 0 0 0 1px rgba(201, 164, 90, 0.2);
-}
-.osrs-skill.is-maxed .osrs-skill-level { color: var(--straw); }
-.osrs-skill-name {
-  font-size: 0.82rem;
-  color: var(--cream-dim);
-  font-weight: 500;
-}
-.osrs-skill-level {
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: var(--cream);
-}
-.osrs-updated { margin-top: 1.1rem; }
 
-@media (min-width: 520px) {
-  .osrs-skill-grid { grid-template-columns: repeat(3, 1fr); }
+.osrs-hunter-bar-track {
+  height: 0.7rem;
+  background: #000;
+  border: 1px solid #000;
+  box-shadow:
+    inset 1px 1px 0 #3e3529,
+    1px 1px 0 #726451,
+    -1px -1px 0 #1f1b14;
+  overflow: hidden;
 }
-@media (min-width: 720px) {
-  .osrs-overview { grid-template-columns: minmax(11rem, 0.72fr) 1.28fr; }
-  .osrs-skill-grid { grid-template-columns: repeat(4, 1fr); }
+
+.osrs-hunter-bar-track > span {
+  display: block;
+  height: 100%;
+  background: #00c800;
+}
+
+.osrs-tooltip {
+  position: absolute;
+  z-index: 6;
+  min-width: 13rem;
+  max-width: 18rem;
+  padding: 0.4rem 0.55rem 0.45rem;
+  background: #000;
+  color: #ffff00;
+  font-family: "RuneScape", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.25;
+  text-shadow: 1px 1px 0 #000;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  border: 1px solid #000;
+  box-shadow:
+    inset 1px 1px 0 #8a7a62,
+    inset -1px -1px 0 #1f1b14,
+    2px 2px 0 rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  white-space: pre-line;
+}
+
+.osrs-tooltip[hidden] { display: none; }
+
+.osrs-updated {
+  margin-top: 0.9rem;
+  max-width: none;
+}
+
+@media (max-width: 420px) {
+  .osrs-hunter-bar { font-size: 0.92rem; }
 }
