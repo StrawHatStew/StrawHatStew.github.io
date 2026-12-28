@@ -1,156 +1,156 @@
 {
   "name": "StrawHatStew",
   "mode": "ironman",
-  "fetchedAt": "2026-12-27T21:37:08Z",
+  "fetchedAt": "2026-12-28T03:32:30Z",
   "total": {
     "level": 1647,
-    "xp": 52440557,
-    "rank": 229370
+    "xp": 52513890,
+    "rank": 229402
   },
   "skills": [
     {
       "name": "Attack",
       "level": 55,
-      "xp": 168165,
-      "rank": 422519
+      "xp": 168261,
+      "rank": 422507
     },
     {
       "name": "Defence",
       "level": 42,
       "xp": 45994,
-      "rank": 488007
+      "rank": 488060
     },
     {
       "name": "Strength",
       "level": 47,
       "xp": 81554,
-      "rank": 523150
+      "rank": 523215
     },
     {
       "name": "Hitpoints",
       "level": 80,
-      "xp": 2046181,
-      "rank": 246534
+      "xp": 2046908,
+      "rank": 246553
     },
     {
       "name": "Ranged",
       "level": 91,
-      "xp": 5950495,
-      "rank": 142590
+      "xp": 5954088,
+      "rank": 142569
     },
     {
       "name": "Prayer",
       "level": 54,
       "xp": 151816,
-      "rank": 280167
+      "rank": 280205
     },
     {
       "name": "Magic",
       "level": 65,
-      "xp": 474139,
-      "rank": 339076
+      "xp": 478579,
+      "rank": 338298
     },
     {
       "name": "Cooking",
       "level": 76,
-      "xp": 1349630,
-      "rank": 215400
+      "xp": 1367385,
+      "rank": 214233
     },
     {
       "name": "Woodcutting",
       "level": 76,
-      "xp": 1404223,
-      "rank": 210354
+      "xp": 1407448,
+      "rank": 210088
     },
     {
       "name": "Fletching",
       "level": 80,
       "xp": 2119555,
-      "rank": 136445
+      "rank": 136461
     },
     {
       "name": "Fishing",
       "level": 84,
-      "xp": 3143846,
-      "rank": 137028
+      "xp": 3144846,
+      "rank": 137023
     },
     {
       "name": "Firemaking",
       "level": 99,
-      "xp": 22022330,
-      "rank": 8285
+      "xp": 22034573,
+      "rank": 8275
     },
     {
       "name": "Crafting",
       "level": 72,
-      "xp": 923024,
-      "rank": 219855
+      "xp": 928524,
+      "rank": 219551
     },
     {
       "name": "Smithing",
       "level": 53,
-      "xp": 137243,
-      "rank": 346778
+      "xp": 138305,
+      "rank": 346141
     },
     {
       "name": "Mining",
       "level": 88,
-      "xp": 4499802,
-      "rank": 119220
+      "xp": 4499803,
+      "rank": 119238
     },
     {
       "name": "Herblore",
       "level": 57,
-      "xp": 210221,
-      "rank": 269967
+      "xp": 217721,
+      "rank": 267806
     },
     {
       "name": "Agility",
       "level": 64,
-      "xp": 432448,
-      "rank": 378572
+      "xp": 443029,
+      "rank": 376447
     },
     {
       "name": "Thieving",
       "level": 76,
-      "xp": 1449187,
-      "rank": 194365
+      "xp": 1449635,
+      "rank": 194356
     },
     {
       "name": "Slayer",
       "level": 74,
-      "xp": 1157449,
-      "rank": 187682
+      "xp": 1158449,
+      "rank": 187664
     },
     {
       "name": "Farming",
       "level": 68,
-      "xp": 618801,
-      "rank": 253018
+      "xp": 622813,
+      "rank": 252740
     },
     {
       "name": "Runecraft",
       "level": 64,
       "xp": 430126,
-      "rank": 204839
+      "rank": 204874
     },
     {
       "name": "Hunter",
       "level": 81,
-      "xp": 2291418,
-      "rank": 150696
+      "xp": 2291568,
+      "rank": 150714
     },
     {
       "name": "Construction",
       "level": 75,
       "xp": 1323209,
-      "rank": 142422
+      "rank": 142452
     },
     {
       "name": "Sailing",
       "level": 26,
       "xp": 9701,
-      "rank": 179069
+      "rank": 179118
     }
   ]
 }
